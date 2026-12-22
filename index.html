@@ -528,7 +528,6 @@ h2{
 .gallery{margin-bottom:clamp(38px,5vw,58px)}
 .gal-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
 .gal-title{font-size:clamp(1.25rem,2.2vw,1.5rem);line-height:1.4}
-.gal-count{font-family:var(--display);font-size:13px;letter-spacing:0.03em;color:var(--ink-3);white-space:nowrap}
 .gal-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
 .gal-tabs{display:flex;flex-wrap:wrap;gap:2px 16px;flex:1 1 auto;min-width:0}
 .gal-tab{
@@ -541,8 +540,6 @@ h2{
 .gal-tab:hover{color:var(--ink)}
 .gal-tab.is-active{color:var(--ink);font-weight:600}
 .gal-tab.is-active::after{transform:scaleX(1)}
-.gal-tab span{font-family:var(--display);font-size:12px;font-weight:400;letter-spacing:0.02em;color:var(--ink-3)}
-.gal-tab.is-active span{color:var(--coral-ink)}
 .gal-all-btn{
   -webkit-appearance:none;appearance:none;flex:none;margin-left:auto;
   display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;
@@ -1143,15 +1140,14 @@ a.chan:hover .chan-v{color:var(--coral-soft)}
       <div class="gallery reveal is-slider" id="gallery">
         <div class="gal-head">
           <h3 class="gal-title">현장 갤러리</h3>
-          <p class="gal-count" id="galCount">1 / 15</p>
         </div>
         <div class="gal-bar">
           <div class="gal-tabs" role="tablist" aria-label="현장 사진 분류">
-            <button class="gal-tab is-active" type="button" role="tab" aria-selected="true" data-filter="corp">기업 · IT · 테크<span>15</span></button>
-            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="pub">정부 · 공공<span>9</span></button>
-            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="ent">엔터 · 방송 · 스튜디오<span>4</span></button>
-            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="edu">교육 · 강연<span>11</span></button>
-            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="stage">무대 · 축제<span>3</span></button>
+            <button class="gal-tab is-active" type="button" role="tab" aria-selected="true" data-filter="corp">기업 · IT · 테크</button>
+            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="pub">정부 · 공공</button>
+            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="ent">엔터 · 방송 · 스튜디오</button>
+            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="edu">교육 · 강연</button>
+            <button class="gal-tab" type="button" role="tab" aria-selected="false" data-filter="stage">무대 · 축제</button>
           </div>
           <button class="gal-all-btn" id="galAllBtn" type="button" aria-pressed="false">전체 42장 보기</button>
         </div>
@@ -1592,7 +1588,6 @@ a.chan:hover .chan-v{color:var(--coral-soft)}
   var gallery = document.getElementById('gallery');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.gal-tab'));
   var items = Array.prototype.slice.call(grid.querySelectorAll('.gal-item'));
-  var countEl = document.getElementById('galCount');
   var allBtn = document.getElementById('galAllBtn');
   var prevBtn = document.getElementById('galPrev');
   var nextBtn = document.getElementById('galNext');
@@ -1614,18 +1609,7 @@ a.chan:hover .chan-v{color:var(--coral-soft)}
   function updateSlider(){
     rafId = 0;
     if (!gallery.classList.contains('is-slider')) return;
-    var n = visible.length;
     var max = grid.scrollWidth - grid.clientWidth;
-    var step = stepSize();
-    if (countEl) {
-      if (max <= 1) countEl.textContent = '전체 ' + n + '장';
-      else {
-        var idx = step > 0 ? Math.round(grid.scrollLeft / step) : 0;
-        if (idx < 0) idx = 0;
-        if (idx > n - 1) idx = n - 1;
-        countEl.textContent = (idx + 1) + ' / ' + n;
-      }
-    }
     if (prevBtn) prevBtn.disabled = (grid.scrollLeft <= 1);
     if (nextBtn) nextBtn.disabled = (grid.scrollLeft >= max - 1);
   }
@@ -1648,7 +1632,6 @@ a.chan:hover .chan-v{color:var(--coral-soft)}
     visible = items.slice();
     if (prevBtn) prevBtn.disabled = true;
     if (nextBtn) nextBtn.disabled = true;
-    if (countEl) countEl.textContent = '전체 ' + items.length + '장';
   }
   function applyFilter(f){
     currentCat = f;
